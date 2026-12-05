@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bingo Picker</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231D5FD1'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23FFFFFF'/%3E%3Ctext x='32' y='40' font-family='Arial,sans-serif' font-size='26' font-weight='900' fill='%230F172A' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@500;700;800&family=Fredoka:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <canvas id="celebration-canvas" class="celebration-canvas" aria-hidden="true"></canvas>
+
+    <div id="app" class="app-shell">
+      <header class="top-bar">
+        <div class="brand-group">
+          <div id="brand-balls" class="brand-balls" aria-label="Active bingo letters">
+            <span class="mini-dot dot-B" data-brand-letter="B" title="B (1-15) enabled">B</span>
+            <span class="mini-dot dot-I" data-brand-letter="I" title="I (16-30) enabled">I</span>
+            <span class="mini-dot dot-N" data-brand-letter="N" title="N (31-45) enabled">N</span>
+            <span class="mini-dot dot-G" data-brand-letter="G" title="G (46-60) enabled">G</span>
+            <span class="mini-dot dot-O" data-brand-letter="O" title="O (61-75) enabled">O</span>
+          </div>
+          <div class="brand-text">
+            <h1 class="app-title">Bingo Picker</h1>
+            <p id="progress-counter" class="progress-counter" aria-live="polite">
+              0 of 75 called &bull; 75 left
+            </p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button
+            id="bingo-btn"
+            type="button"
+            class="btn btn-bingo"
+            aria-label="Call BINGO! Celebrate and start a new game"
+          >
+            <span class="btn-icon" aria-hidden="true">&#127942;</span>
+            <span>BINGO!</span>
+          </button>
+
+          <div class="options-anchor">
+            <button
+              id="options-toggle-btn"
+              type="button"
+              class="btn btn-options"
+              aria-expanded="false"
+              aria-controls="options-panel"
+            >
+              <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.04 7.04 0 0 0-1.63-.94l-.36-2.54a.49.49 0 0 0-.49-.42h-3.84a.49.49 0 0 0-.49.42l-.36 2.54c-.58.23-1.13.54-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.31.6.22l2.39-.96c.5.4 1.05.71 1.63.94l.36 2.54c.05.24.25.42.49.42h3.84c.24 0 .44-.18.49-.42l.36-2.54c.58-.23 1.13-.54 1.63-.94l2.39.96c.22.09.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58ZM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2Z"
+                />
+              </svg>
+              <span>Options</span>
+            </button>
+
+            <aside
+              id="options-panel"
+              class="options-panel"
+              role="dialog"
+              aria-label="Game Options"
+              hidden
+            >
+              <div class="options-header">
+                <h2>Options</h2>
+                <button
+                  id="options-close-btn"
+                  type="button"
+                  class="icon-close-btn"
+                  aria-label="Close options"
+                >
+                  &times;
+                </button>
+              </div>
+
+              <div class="options-body">
+                <div class="letters-group">
+                  <span class="option-title">Active Letters</span>
+                  <p class="option-hint">Toggle letters in the pool for game variations.</p>
+                  <div class="letter-toggles" role="group" aria-label="Toggle active bingo letters">
+                    <button
+                      type="button"
+                      class="letter-toggle-btn dot-B"
+                      data-letter-toggle="B"
+                      aria-pressed="true"
+                      aria-label="Toggle B balls (1 to 15)"
+                    >
+                      B
+                    </button>
+                    <button
+                      type="button"
+                      class="letter-toggle-btn dot-I"
+                      data-letter-toggle="I"
+                      aria-pressed="true"
+                      aria-label="Toggle I balls (16 to 30)"
+                    >
+                      I
+                    </button>
+                    <button
+                      type="button"
+                      class="letter-toggle-btn dot-N"
+                      data-letter-toggle="N"
+                      aria-pressed="true"
+                      aria-label="Toggle N balls (31 to 45)"
+                    >
+                      N
+                    </button>
+                    <button
+                      type="button"
+                      class="letter-toggle-btn dot-G"
+                      data-letter-toggle="G"
+                      aria-pressed="true"
+                      aria-label="Toggle G balls (46 to 60)"
+                    >
+                      G
+                    </button>
+                    <button
+                      type="button"
+                      class="letter-toggle-btn dot-O"
+                      data-letter-toggle="O"
+                      aria-pressed="true"
+                      aria-label="Toggle O balls (61 to 75)"
+                    >
+                      O
+                    </button>
+                  </div>
+                </div>
+
+                <div class="option-divider"></div>
+
+                <label class="option-row switch-row" for="toggle-animations">
+                  <span class="option-label-group">
+                    <span class="option-title">Animations</span>
+                    <span class="option-hint">Ball tumble, pop burst &amp; confetti</span>
+                  </span>
+                  <input id="toggle-animations" type="checkbox" class="switch-input" checked />
+                  <span class="switch-track" aria-hidden="true"></span>
+                </label>
+
+                <label class="option-row switch-row" for="toggle-sound">
+                  <span class="option-label-group">
+                    <span class="option-title">Sounds</span>
+                    <span class="option-hint">Pick chimes &amp; BINGO fanfare</span>
+                  </span>
+                  <input id="toggle-sound" type="checkbox" class="switch-input" checked />
+                  <span class="switch-track" aria-hidden="true"></span>
+                </label>
+
+                <div class="option-divider"></div>
+
+                <form id="seed-form" class="seed-group">
+                  <label for="seed-input" class="option-title">Random Seed</label>
+                  <p class="option-hint">Same seed produces the same pick order.</p>
+                  <div class="seed-controls">
+                    <input
+                      id="seed-input"
+                      type="text"
+                      class="seed-input"
+                      maxlength="40"
+                      autocomplete="off"
+                      spellcheck="false"
+                      aria-label="Random seed value"
+                    />
+                    <button
+                      id="random-seed-btn"
+                      type="button"
+                      class="btn-small btn-secondary"
+                      title="Generate a random seed"
+                      aria-label="Generate a random seed"
+                    >
+                      &#127922;
+                    </button>
+                    <button type="submit" class="btn-small btn-apply">Set</button>
+                  </div>
+                </form>
+
+                <div class="option-divider"></div>
+
+                <div class="storage-group">
+                  <button id="reset-storage-btn" type="button" class="btn-reset-storage">
+                    Reset Browser Storage
+                  </button>
+                  <p class="option-hint">Clears saved game state and restores default options.</p>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="stage-section" aria-label="Current Bingo Ball">
+          <div id="status-banner" class="status-banner" aria-live="polite" aria-atomic="true">
+            Ready to Play
+          </div>
+
+          <div class="ball-stage-wrapper">
+            <div id="ball-halo" class="ball-halo" aria-hidden="true"></div>
+
+            <div id="orbit-cage" class="orbit-cage" aria-hidden="true">
+              <span class="orbit-ball ob-1" data-orbit-letter="B">B</span>
+              <span class="orbit-ball ob-2" data-orbit-letter="I">I</span>
+              <span class="orbit-ball ob-3" data-orbit-letter="N">N</span>
+              <span class="orbit-ball ob-4" data-orbit-letter="G">G</span>
+              <span class="orbit-ball ob-5" data-orbit-letter="O">O</span>
+            </div>
+
+            <div
+              id="current-ball"
+              class="bingo-ball ball-idle"
+              role="status"
+              aria-live="assertive"
+              aria-atomic="true"
+            >
+              <div class="ball-gloss" aria-hidden="true"></div>
+              <div class="ball-medallion">
+                <span id="ball-letter" class="ball-letter">BINGO</span>
+                <span id="ball-number" class="ball-number ball-number-idle">Press Pick</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-controls">
+            <button id="pick-btn" type="button" class="btn btn-pick">
+              <span class="pick-btn-icon" aria-hidden="true">&#127921;</span>
+              <span id="pick-btn-label">Pick Next Ball</span>
+            </button>
+          </div>
+        </section>
+
+        <aside class="history-section" aria-label="Historical Picks">
+          <div class="history-header">
+            <div class="history-title-row">
+              <h2>Historical Picks</h2>
+              <span id="history-count" class="history-count">0</span>
+            </div>
+            <div class="history-view-tabs" role="tablist" aria-label="History view mode">
+              <button
+                id="view-recent-btn"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                class="view-tab active"
+              >
+                Recent
+              </button>
+              <button
+                id="view-board-btn"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                class="view-tab"
+              >
+                By Letter
+              </button>
+            </div>
+          </div>
+
+          <div id="history-list" class="history-list" aria-live="polite">
+            <div class="history-empty">
+              <p>Previous picks will appear here once you draw the next ball.</p>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <div
+      id="bingo-celebration"
+      class="bingo-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="bingo-overlay-title"
+      hidden
+    >
+      <div class="bingo-card">
+        <div class="bingo-stars" aria-hidden="true">&#11088; &#127942; &#11088;</div>
+        <h2 id="bingo-overlay-title" class="bingo-headline">BINGO!</h2>
+        <p class="bingo-subtext">Congratulations! A fresh new game is ready.</p>
+        <button id="bingo-dismiss-btn" type="button" class="btn btn-dismiss-bingo">
+          Start New Game
+        </button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
