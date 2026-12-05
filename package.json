@@ -1,0 +1,19 @@
+{
+  "name": "bingo-picker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Accessible, high-contrast online bingo ball picker designed to replace a physical bingo cage",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vitest": "^3.0.5"
+  }
+}
